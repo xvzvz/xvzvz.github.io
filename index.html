@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Username</title>
+<title>hostage</title>
 <meta name="claude:search" content="A personal profile page with a profile picture, a username heading and a short subtext. Below are three glass-style lists showing the owner's top 5 albums, songs and anime, each with a rating. Dark monochrome look with frosted liquid glass panels.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
@@ -140,8 +140,8 @@ dialog img { display: block; max-width: 92vw; max-height: 90vh; border-radius: 1
 
   <section class="lists" id="lists" aria-label="Top picks"></section>
 
-  <section class="glass board" aria-label="My aesthetic">
-    <h2>My aesthetic</h2>
+  <section class="glass board" aria-label="Pinterest Archive">
+    <h2>Pinterest Archive</h2>
     <div class="scroll"><div class="masonry" id="masonry"></div></div>
   </section>
   <dialog id="viewer"><img id="viewerImg" alt=""></dialog>
@@ -150,33 +150,33 @@ dialog img { display: block; max-width: 92vw; max-height: 90vh; border-radius: 1
 <script>
 /* ---- EDIT YOUR CONTENT HERE ---- */
 const profile = {
-  name: "Username",
-  subtext: "a smaller subtext.",
-  picture: "" // paste an image URL or data: URI here; leave empty for the placeholder
+  name: "hostage",
+  subtext: "sensitive young man",
+  picture: "avi.jpg" // paste an image URL or data: URI here; leave empty for the placeholder
 };
 
 // "cover" is optional: paste an image URL or data: URI. Without it a white "covers" tile shows.
 const lists = [
   { title: "Top 5 Albums", items: [
-    { title: "Album Title", by: "Album Artist", rating: "9.7" },
-    { title: "Album Title", by: "Album Artist", rating: "9.7" },
-    { title: "Album Title", by: "Album Artist", rating: "9.7" },
-    { title: "Album Title", by: "Album Artist", rating: "9.7" },
-    { title: "Album Title", by: "Album Artist", rating: "9.7" }
+    { title: "Twilight", by: "bôa", rating: "10", cover: "covers/boa.jpg },
+    { title: "blond", by: "Frank Ocean", rating: "9.7", cover: "covers/blond.jpg },
+    { title: "The Now Now and Never", by: "what is your name?", rating: "9.6", cover: "covers/tnnan.jpg },
+    { title: "Failed at Math(s)", by: "Panchiko", rating: "9.5", cover: "covers/fam.jpg },
+    { title: "Untrue", by: "Burial", rating: "9.4", cover: "covers/untrue.jpg }
   ]},
   { title: "Top 5 Songs", items: [
-    { title: "Song Title", by: "Song Artist", rating: "9.7" },
-    { title: "Song Title", by: "Song Artist", rating: "9.7" },
-    { title: "Song Title", by: "Song Artist", rating: "9.7" },
-    { title: "Song Title", by: "Song Artist", rating: "9.7" },
-    { title: "Song Title", by: "Song Artist", rating: "9.7" }
+    { title: "Duvet", by: "bôa", rating: "10", cover: "covers/boa.jpg },
+    { title: "All I Need", by: "Radiohead", rating: "9.7", cover: "covers/rainbows.jpg },
+    { title: "Gwen Everest", by: "Panchiko", rating: "9.6", cover: "covers/fam.jpg },
+    { title: "Youthful Days", by: "what is your name?", rating: "9.6", cover: "covers/tnnan.jpg },
+    { title: "Blame Game", by: "Kanye West", rating: "9.6", cover: "covers/mbdtf.jpg }
   ]},
   { title: "Top 5 Anime", items: [
-    { title: "Anime Title", by: "Anime Artist", rating: "9.7" },
-    { title: "Anime Title", by: "Anime Artist", rating: "9.7" },
-    { title: "Anime Title", by: "Anime Artist", rating: "9.7" },
-    { title: "Anime Title", by: "Anime Artist", rating: "9.7" },
-    { title: "Anime Title", by: "Anime Artist", rating: "9.7" }
+    { title: "Attack on Titan", by: "Shingeki no Kyojin", rating: "10", cover: "covers/aot.jpg },
+    { title: "Code Geass", by: "Kōdo Giasu", rating: "9.7", cover: "covers/geass.jpg },
+    { title: "Grave of the Fireflies", by: "Hotaru no Haka", rating: "9.5", cover: "covers/fireflies.jpg },
+    { title: "Tokyo Ghoul", by: "Tōkyō Gūru", rating: "9.3", cover: "covers/ghoul.jpg },
+    { title: "Death Note", by: "Anime Artist", rating: "9.2", cover: "covers/death.jpg }
   ]}
 ];
 /* ---- END CONTENT ---- */
@@ -221,9 +221,9 @@ lists.forEach(list => {
    2. Add each file name to this list. That's it. Images are never cropped. */
 const aestheticFolder = "aesthetic/";
 const aestheticImages = [
-  // "pin1.jpg",
-  // "pin2.png",
-  // "pin3.webp",
+  "cd1.jpg",
+  "cd2.jpg",
+  "cd3.jpg",
 ];
 /* ---- END ---- */
 
