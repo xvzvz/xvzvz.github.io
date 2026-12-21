@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Username</title>
+<meta name="claude:search" content="A personal profile page with a profile picture, a username heading and a short subtext. Below are three glass-style lists showing the owner's top 5 albums, songs and anime, each with a rating. Dark monochrome look with frosted liquid glass panels.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060606;
+  --text: #f5f5f5;
+  --muted: #9a9a9a;
+  --glass: rgba(255,255,255,.06);
+  --glass-edge: rgba(255,255,255,.22);
+  --font: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { height: 100%; color-scheme: dark; scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0; min-height: 100%;
+  background: var(--bg); color: var(--text);
+  font-family: var(--font);
+  position: relative; overflow-x: hidden;
+}
+/* soft light behind the panels so the frosted glass has something to refract */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(40vw 30vw at 15% 70%, rgba(255,255,255,.10), transparent 70%),
+    radial-gradient(35vw 28vw at 85% 65%, rgba(255,255,255,.08), transparent 70%),
+    radial-gradient(30vw 25vw at 50% 10%, rgba(255,255,255,.07), transparent 70%);
+}
+main {
+  position: relative; z-index: 1;
+  max-width: 1280px; margin: 0 auto;
+  padding: 56px 24px 72px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.profile { text-align: center; margin-bottom: 72px; }
+.avatar {
+  width: 124px; height: 124px; margin: 0 auto 28px;
+  border-radius: 28px; padding: 5px;
+  background: rgba(255,255,255,.22);
+  border: 1px solid rgba(255,255,255,.45);
+  box-shadow: 0 0 40px rgba(255,255,255,.28), inset 0 1px 1px rgba(255,255,255,.6);
+}
+.avatar img { width: 100%; height: 100%; display: block; border-radius: 22px; object-fit: cover; background: #e8e8e8; }
+h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: .01em; text-transform: uppercase; }
+.sub { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+
+.lists {
+  width: 100%;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px; align-items: start;
+}
+.glass {
+  position: relative; border-radius: 22px; padding: 22px 22px 14px;
+  background:
+    linear-gradient(155deg, rgba(255,255,255,.12), rgba(255,255,255,.03) 45%, rgba(255,255,255,.05));
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.35),
+    inset 0 -1px 0 rgba(255,255,255,.06),
+    inset 0 0 22px rgba(255,255,255,.05),
+    0 18px 40px rgba(0,0,0,.55);
+}
+/* specular rim light */
+.glass::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,.7), rgba(255,255,255,0) 30%, rgba(255,255,255,0) 70%, rgba(255,255,255,.35));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+h2 { margin: 0 0 18px; text-align: center; font-size: 17px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+ol { list-style: none; margin: 0; padding: 0; }
+li { display: flex; align-items: center; gap: 14px; padding: 7px 0; }
+.cover {
+  flex: none; width: 70px; height: 70px; border-radius: 16px; overflow: hidden;
+  background: #fff; display: grid; place-items: center;
+  font-family: "Caveat", cursive; font-size: 22px; color: #111;
+  box-shadow: 0 4px 14px rgba(0,0,0,.45);
+}
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.info { flex: 1; min-width: 0; }
+.title { font-size: 19px; font-weight: 700; text-transform: uppercase; line-height: 1.15; overflow-wrap: anywhere; }
+.by { font-size: 13px; color: var(--muted); text-transform: uppercase; margin-top: 2px; overflow-wrap: anywhere; }
+.rating { flex: none; font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
+
+.board { width: 100%; margin-top: 48px; padding-right: 14px; }
+.scroll {
+  max-height: 640px; overflow-y: auto; padding-right: 8px; margin-right: -4px;
+  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.35) transparent;
+  overscroll-behavior: contain;
+}
+.scroll::-webkit-scrollbar { width: 8px; }
+.scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,.3); border-radius: 8px; }
+.masonry { column-count: 4; column-gap: 12px; }
+.masonry img {
+  display: block; width: 100%; height: auto; margin: 0 0 12px;
+  border-radius: 14px; break-inside: avoid; cursor: zoom-in;
+  box-shadow: 0 4px 14px rgba(0,0,0,.45); background: rgba(255,255,255,.06);
+}
+dialog { background: transparent; border: 0; padding: 0; max-width: 100vw; max-height: 100vh; }
+dialog::backdrop { background: rgba(0,0,0,.78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+dialog img { display: block; max-width: 92vw; max-height: 90vh; border-radius: 16px; cursor: zoom-out; }
+@media (max-width: 1100px) {
+  .masonry { column-count: 3; }
+}
+@media (max-width: 700px) {
+  .masonry { column-count: 2; }
+  .board { margin-top: 28px; }
+}
+@media (max-width: 1100px) {
+  .lists { grid-template-columns: 1fr; max-width: 460px; gap: 28px; }
+}
+@media (max-width: 420px) {
+  main { padding: 40px 14px 56px; }
+  .cover { width: 56px; height: 56px; border-radius: 13px; font-size: 18px; }
+  .title { font-size: 16px; }
+  .rating { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="profile">
+    <div class="avatar"><img id="pfp" alt="Profile picture" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e8e8e8'/%3E%3Ccircle cx='50' cy='38' r='17' fill='%23999'/%3E%3Cpath d='M16 92c4-22 20-32 34-32s30 10 34 32z' fill='%23999'/%3E%3C/svg%3E"></div>
+    <h1 id="name">Username</h1>
+    <p class="sub" id="subtext">a smaller subtext.</p>
+  </header>
+
+  <section class="lists" id="lists" aria-label="Top picks"></section>
+
+  <section class="glass board" aria-label="My aesthetic">
+    <h2>My aesthetic</h2>
+    <div class="scroll"><div class="masonry" id="masonry"></div></div>
+  </section>
+  <dialog id="viewer"><img id="viewerImg" alt=""></dialog>
+</main>
+
+<script>
+/* ---- EDIT YOUR CONTENT HERE ---- */
+const profile = {
+  name: "Username",
+  subtext: "a smaller subtext.",
+  picture: "" // paste an image URL or data: URI here; leave empty for the placeholder
+};
+
+// "cover" is optional: paste an image URL or data: URI. Without it a white "covers" tile shows.
+const lists = [
+  { title: "Top 5 Albums", items: [
+    { title: "Album Title", by: "Album Artist", rating: "9.7" },
+    { title: "Album Title", by: "Album Artist", rating: "9.7" },
+    { title: "Album Title", by: "Album Artist", rating: "9.7" },
+    { title: "Album Title", by: "Album Artist", rating: "9.7" },
+    { title: "Album Title", by: "Album Artist", rating: "9.7" }
+  ]},
+  { title: "Top 5 Songs", items: [
+    { title: "Song Title", by: "Song Artist", rating: "9.7" },
+    { title: "Song Title", by: "Song Artist", rating: "9.7" },
+    { title: "Song Title", by: "Song Artist", rating: "9.7" },
+    { title: "Song Title", by: "Song Artist", rating: "9.7" },
+    { title: "Song Title", by: "Song Artist", rating: "9.7" }
+  ]},
+  { title: "Top 5 Anime", items: [
+    { title: "Anime Title", by: "Anime Artist", rating: "9.7" },
+    { title: "Anime Title", by: "Anime Artist", rating: "9.7" },
+    { title: "Anime Title", by: "Anime Artist", rating: "9.7" },
+    { title: "Anime Title", by: "Anime Artist", rating: "9.7" },
+    { title: "Anime Title", by: "Anime Artist", rating: "9.7" }
+  ]}
+];
+/* ---- END CONTENT ---- */
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+document.getElementById("name").textContent = profile.name;
+document.getElementById("subtext").textContent = profile.subtext;
+document.title = profile.name;
+if (profile.picture) document.getElementById("pfp").src = profile.picture;
+
+const root = document.getElementById("lists");
+lists.forEach(list => {
+  const card = el("div", "glass");
+  card.appendChild(el("h2", "", list.title));
+  const ol = el("ol");
+  list.items.forEach(it => {
+    const li = el("li");
+    const cover = el("div", "cover");
+    if (it.cover) {
+      const img = el("img"); img.src = it.cover; img.alt = "";
+      cover.appendChild(img);
+    } else {
+      cover.textContent = "covers";
+    }
+    const info = el("div", "info");
+    info.appendChild(el("div", "title", it.title));
+    info.appendChild(el("div", "by", it.by));
+    li.append(cover, info, el("div", "rating", it.rating));
+    ol.appendChild(li);
+  });
+  card.appendChild(ol);
+  root.appendChild(card);
+});
+/* ---- MY AESTHETIC BOARD ----
+   1. Put your images in a folder called "aesthetic" next to index.html
+   2. Add each file name to this list. That's it. Images are never cropped. */
+const aestheticFolder = "aesthetic/";
+const aestheticImages = [
+  // "pin1.jpg",
+  // "pin2.png",
+  // "pin3.webp",
+];
+/* ---- END ---- */
+
+(function () {
+  const grid = document.getElementById("masonry");
+  const viewer = document.getElementById("viewer");
+  const viewerImg = document.getElementById("viewerImg");
+
+  let sources = aestheticImages.map(f => aestheticFolder + f);
+
+  // placeholder tiles so you can see the layout until you add your own images
+  if (!sources.length) {
+    const ratios = [1.3, .75, 1, 1.5, .9, 1.2, .8, 1.1, 1.4, .7, 1, 1.25];
+    sources = ratios.map((r, i) => {
+      const w = 300, h = Math.round(w * r), g = 40 + (i * 13) % 40;
+      const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + w + "' height='" + h + "' viewBox='0 0 " + w + " " + h + "'>" +
+        "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='hsl(0,0%," + (g + 12) + "%)'/><stop offset='1' stop-color='hsl(0,0%," + g + "%)'/></linearGradient></defs>" +
+        "<rect width='100%' height='100%' fill='url(#g)'/></svg>";
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    });
+  }
+
+  sources.forEach(src => {
+    const img = document.createElement("img");
+    img.src = src; img.alt = ""; img.loading = "lazy";
+    img.addEventListener("click", () => { viewerImg.src = src; viewer.showModal(); });
+    grid.appendChild(img);
+  });
+  viewer.addEventListener("click", () => viewer.close());
+})();
+</script>
+</body>
+</html>
